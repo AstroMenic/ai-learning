@@ -1,20 +1,22 @@
-# AI Learning Circle
+# AI Learning
 
 My AI learning journey: practical experiments, session notes, and resources shared with friends and colleagues.
 
-This static website contains a 14-session learning path and a growing bank of 42 topic ideas. It is a place to document what I learn, collect experiments, and share useful results.
+A compact homepage introduces the journey and makes room for future completed projects. The learning-circle plan and topic bank are starting ideas; no completed projects are listed yet. The full 14-session curriculum and 42 topic ideas remain available on a separate page.
 
 ## Website
 
-Planned GitHub Pages address: https://astromenic.github.io/ai-learning/
+GitHub Pages address: https://astromenic.github.io/ai-learning/
 
-The site will become available after the files are committed, pushed, and GitHub Pages is enabled.
+Changes are published after they are committed and pushed to the configured Pages branch.
 
 Repository: https://github.com/AstroMenic/ai-learning
 
 ## Files
 
-- `index.html`: the website, including its styles and browsable topic cards.
+- `index.html`: the short introduction and collection of projects and ideas.
+- `styles.css`: the responsive dark theme for the homepage.
+- `learning-circle.html`: the full curriculum and browsable topic bank, linked from the homepage.
 - `TOPICS.md`: the editable topic bank, displayed as formatted Markdown on GitHub.
 - `.nojekyll`: tells GitHub Pages to serve the static files without Jekyll processing.
 - `README.md`: project overview and publishing instructions.
@@ -50,9 +52,9 @@ For each experiment or session, record:
 - Results, examples, and lessons learned.
 - Useful resources and the next question to investigate.
 
-Update `index.html` to share new material on the website. Update `TOPICS.md` as ideas progress from **Idea → Ready to try → Explored → Published**.
+Add a linked entry to the project list in `index.html` when a real project is completed, and remove the empty state when the first one is published. Include a short description and a link to its write-up or repository. Update `learning-circle.html` to maintain the full curriculum. Update `TOPICS.md` as ideas progress from **Idea → Ready to try → Explored → Published**.
 
-The topic cards in `index.html` and descriptions in `TOPICS.md` are maintained separately; changing one does not automatically update the other.
+The topic cards in `learning-circle.html` and descriptions in `TOPICS.md` are maintained separately; changing one does not automatically update the other.
 
 Keep the website, notes, resources, and small examples in this repository. Create a separate repository when an experiment grows into a standalone app, then link to it from the website. Keep private drafts and credentials outside the published site.
 
