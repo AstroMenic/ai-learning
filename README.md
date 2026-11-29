@@ -12,11 +12,18 @@ Changes are published after they are committed and pushed to the configured Page
 
 Repository: https://github.com/AstroMenic/ai-learning
 
+## Reference notes
+
+The first guide is [AI, LLMs, and agents](notes/ai-llms-and-agents.html). It covers the fundamentals in plain language, with nine original SVG diagrams, a glossary, and linked research and technical references. It is a standalone article rather than a session handout.
+
 ## Files
 
 - `index.html`: the short introduction and collection of projects and ideas.
 - `styles.css`: the responsive dark theme for the homepage.
 - `learning-circle.html`: the full curriculum and browsable topic bank, linked from the homepage.
+- `notes/ai-llms-and-agents.html`: the illustrated reference article.
+- `notes/notes.css`: article layout, typography, navigation, and mobile/print styles.
+- `assets/ai-fundamentals/`: original diagrams used in the article.
 - `TOPICS.md`: the editable topic bank, displayed as formatted Markdown on GitHub.
 - `.nojekyll`: tells GitHub Pages to serve the static files without Jekyll processing.
 - `README.md`: project overview and publishing instructions.
@@ -66,3 +73,7 @@ git diff -- README.md
 ```
 
 New files appear in `git status` but do not appear in a normal `git diff` until staged. Review them directly in your editor or browser.
+
+## Maintain reference articles
+
+Keep factual claims connected to their sources, distinguish illustrative examples from measured results, and update the reviewed date when the sources are checked again. Use relative links so articles work both locally and under the GitHub Pages project path. New notes belong in the homepage Notes list; they do not count as completed software projects.
