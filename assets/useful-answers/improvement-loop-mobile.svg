@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="730" viewBox="0 0 380 730" role="img" aria-labelledby="title desc">
+<title id="title">Improve with evidence</title>
+<desc id="desc">Compare complete results, including mistakes and rework. Choose real cases: Include typical tasks and awkward edge cases. Set the criteria: Decide what a useful result must preserve. Compare attempts: Change one factor and inspect the outcomes. Keep what helps: Retain useful changes and record remaining failures.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#81988a"/></marker></defs>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#c3cdc7}.title{font-size:21px;font-weight:600;fill:#edf2ee}.label{font-size:16px;font-weight:600;fill:#edf2ee}.body{font-size:14px}.number{font-family:monospace;font-size:12px;fill:#a8e3bf}.caption{font-size:12px;fill:#a0aba6}</style>
+<rect width="380" height="730" rx="14" fill="#151b1c"/>
+<text x="24" y="37" class="title">Improve with evidence</text>
+<text x="24" y="91" class="caption">Compare complete results, including mistakes</text>
+<text x="24" y="109" class="caption">and rework.</text>
+<rect x="24" y="160" width="332" height="112" rx="10" fill="#1b2821" stroke="#42594b"/>
+<text x="40" y="185" class="number">01</text>
+<text x="40" y="210" class="label">Choose real cases</text>
+<text x="40" y="238" class="body">Include typical tasks and awkward</text>
+<text x="40" y="257" class="body">edge cases.</text>
+<rect x="24" y="293" width="332" height="112" rx="10" fill="#1b2821" stroke="#42594b"/>
+<text x="40" y="318" class="number">02</text>
+<text x="40" y="343" class="label">Set the criteria</text>
+<text x="40" y="371" class="body">Decide what a useful result must</text>
+<text x="40" y="390" class="body">preserve.</text>
+<rect x="24" y="426" width="332" height="112" rx="10" fill="#1b2821" stroke="#42594b"/>
+<text x="40" y="451" class="number">03</text>
+<text x="40" y="476" class="label">Compare attempts</text>
+<text x="40" y="504" class="body">Change one factor and inspect the</text>
+<text x="40" y="523" class="body">outcomes.</text>
+<rect x="24" y="559" width="332" height="112" rx="10" fill="#1b2821" stroke="#42594b"/>
+<text x="40" y="584" class="number">04</text>
+<text x="40" y="609" class="label">Keep what helps</text>
+<text x="40" y="637" class="body">Retain useful changes and record</text>
+<text x="40" y="656" class="body">remaining failures.</text>
+<path d="M 190 276 V 288" fill="none" stroke="#81988a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M 190 409 V 421" fill="none" stroke="#81988a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M 190 542 V 554" fill="none" stroke="#81988a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="24" y="710" class="caption">Repeat when new evidence changes the task.</text></svg>
