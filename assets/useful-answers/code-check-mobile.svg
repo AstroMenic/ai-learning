@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="730" viewBox="0 0 380 730" role="img" aria-labelledby="title desc">
+<title id="title">From bug report to reviewed change</title>
+<desc id="desc">Completion needs observable behavior, not just an explanation. Reproduce: Find a failing case and expected behavior. Investigate: Read the relevant code, tests, and conventions. Make the change: Fix the cause with a focused, reviewable patch. Verify and review: Run useful checks and inspect the diff.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#81988a"/></marker></defs>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#c3cdc7}.title{font-size:21px;font-weight:600;fill:#edf2ee}.label{font-size:16px;font-weight:600;fill:#edf2ee}.body{font-size:14px}.number{font-family:monospace;font-size:12px;fill:#a8e3bf}.caption{font-size:12px;fill:#a0aba6}</style>
+<rect width="380" height="730" rx="14" fill="#151b1c"/>
+<text x="24" y="37" class="title">From bug report to reviewed</text>
+<text x="24" y="62" class="title">change</text>
+<text x="24" y="91" class="caption">Completion needs observable behavior, not</text>
+<text x="24" y="109" class="caption">just an explanation.</text>
+<rect x="24" y="160" width="332" height="112" rx="10" fill="#1b2821" stroke="#42594b"/>
+<text x="40" y="185" class="number">01</text>
+<text x="40" y="210" class="label">Reproduce</text>
+<text x="40" y="238" class="body">Find a failing case and expected</text>
+<text x="40" y="257" class="body">behavior.</text>
+<rect x="24" y="293" width="332" height="112" rx="10" fill="#1b2821" stroke="#42594b"/>
+<text x="40" y="318" class="number">02</text>
+<text x="40" y="343" class="label">Investigate</text>
+<text x="40" y="371" class="body">Read the relevant code, tests, and</text>
+<text x="40" y="390" class="body">conventions.</text>
+<rect x="24" y="426" width="332" height="112" rx="10" fill="#1b2821" stroke="#42594b"/>
+<text x="40" y="451" class="number">03</text>
+<text x="40" y="476" class="label">Make the change</text>
+<text x="40" y="504" class="body">Fix the cause with a focused,</text>
+<text x="40" y="523" class="body">reviewable patch.</text>
+<rect x="24" y="559" width="332" height="112" rx="10" fill="#1b2821" stroke="#42594b"/>
+<text x="40" y="584" class="number">04</text>
+<text x="40" y="609" class="label">Verify and review</text>
+<text x="40" y="637" class="body">Run useful checks and inspect the</text>
+<text x="40" y="656" class="body">diff.</text>
+<path d="M 190 276 V 288" fill="none" stroke="#81988a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M 190 409 V 421" fill="none" stroke="#81988a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M 190 542 V 554" fill="none" stroke="#81988a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="24" y="710" class="caption">An explanatory diagram; no live model is being run.</text></svg>

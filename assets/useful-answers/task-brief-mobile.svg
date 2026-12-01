@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="730" viewBox="0 0 380 730" role="img" aria-labelledby="title desc">
+<title id="title">A useful task brief</title>
+<desc id="desc">Four questions make the task easier to understand. Goal: What should change or be produced? Context: What information matters for this task? Constraints: Which limits and conventions apply? Done when: What evidence will show that it worked?</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#81988a"/></marker></defs>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#c3cdc7}.title{font-size:21px;font-weight:600;fill:#edf2ee}.label{font-size:16px;font-weight:600;fill:#edf2ee}.body{font-size:14px}.number{font-family:monospace;font-size:12px;fill:#a8e3bf}.caption{font-size:12px;fill:#a0aba6}</style>
+<rect width="380" height="730" rx="14" fill="#151b1c"/>
+<text x="24" y="37" class="title">A useful task brief</text>
+<text x="24" y="91" class="caption">Four questions make the task easier to</text>
+<text x="24" y="109" class="caption">understand.</text>
+<rect x="24" y="160" width="332" height="112" rx="10" fill="#1b2821" stroke="#42594b"/>
+<text x="40" y="185" class="number">01</text>
+<text x="40" y="210" class="label">Goal</text>
+<text x="40" y="238" class="body">What should change or be produced?</text>
+<rect x="24" y="293" width="332" height="112" rx="10" fill="#1b2821" stroke="#42594b"/>
+<text x="40" y="318" class="number">02</text>
+<text x="40" y="343" class="label">Context</text>
+<text x="40" y="371" class="body">What information matters for this</text>
+<text x="40" y="390" class="body">task?</text>
+<rect x="24" y="426" width="332" height="112" rx="10" fill="#1b2821" stroke="#42594b"/>
+<text x="40" y="451" class="number">03</text>
+<text x="40" y="476" class="label">Constraints</text>
+<text x="40" y="504" class="body">Which limits and conventions apply?</text>
+<rect x="24" y="559" width="332" height="112" rx="10" fill="#1b2821" stroke="#42594b"/>
+<text x="40" y="584" class="number">04</text>
+<text x="40" y="609" class="label">Done when</text>
+<text x="40" y="637" class="body">What evidence will show that it</text>
+<text x="40" y="656" class="body">worked?</text>
+<text x="24" y="710" class="caption">An explanatory diagram; no live model is being run.</text></svg>

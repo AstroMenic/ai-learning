@@ -16,12 +16,18 @@ Repository: https://github.com/AstroMenic/ai-learning
 
 The first guide is [AI, LLMs, and agents](notes/ai-llms-and-agents.html). It covers the fundamentals in plain language, with nine original SVG diagrams, a glossary, and linked research and technical references. It is a standalone article rather than a session handout.
 
+The companion guide is [Getting useful answers from AI](notes/getting-useful-answers.html). It gives equal attention to everyday work and coding, with source-based comparisons, five original responsive diagrams, reusable prompts, and guidance on verification, context, and permissions. All response examples are illustrative. Native expandable sections work without JavaScript; the optional script copies prompts and selects their text if clipboard access is unavailable.
+
 ## Files
 
 - `index.html`: the short introduction and collection of projects and ideas.
 - `styles.css`: the responsive dark theme for the homepage.
 - `learning-circle.html`: the full curriculum and browsable topic bank, linked from the homepage.
 - `notes/ai-llms-and-agents.html`: the illustrated reference article.
+- `notes/getting-useful-answers.html`: the researched practical guide with workplace and coding examples.
+- `notes/useful-answers.css`: prompt cards, annotated examples, and code formatting for the practical guide.
+- `notes/useful-answers.js`: optional copy buttons; no model calls or data transmission.
+- `assets/useful-answers/`: five original diagrams with mobile variants.
 - `notes/notes.css`: article layout, typography, navigation, and mobile/print styles.
 - `assets/ai-fundamentals/`: original diagrams used in the article.
 - `TOPICS.md`: the editable topic bank, displayed as formatted Markdown on GitHub.

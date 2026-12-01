@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="316" viewBox="0 0 760 316" role="img" aria-labelledby="title desc">
+<title id="title">From transcript to checked summary</title>
+<desc id="desc">Each stage produces something you can inspect. Read the source: Keep line numbers and unresolved details. Extract evidence: Separate decisions, actions, and open questions. Draft the follow-up: Write for the audience using supported facts. Check the result: Compare every commitment with the transcript.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#81988a"/></marker></defs>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#c3cdc7}.title{font-size:21px;font-weight:600;fill:#edf2ee}.label{font-size:16px;font-weight:600;fill:#edf2ee}.body{font-size:14px}.number{font-family:monospace;font-size:12px;fill:#a8e3bf}.caption{font-size:12px;fill:#a0aba6}</style>
+<rect width="760" height="316" rx="14" fill="#151b1c"/>
+<text x="24" y="37" class="title">From transcript to checked summary</text>
+<text x="24" y="60" class="caption">Each stage produces something you can inspect.</text>
+<rect x="24" y="111" width="166" height="155" rx="10" fill="#1b2821" stroke="#42594b"/>
+<text x="40" y="136" class="number">01</text>
+<text x="40" y="161" class="label">Read the source</text>
+<text x="40" y="189" class="body">Keep line numbers</text>
+<text x="40" y="208" class="body">and unresolved</text>
+<text x="40" y="227" class="body">details.</text>
+<rect x="206" y="111" width="166" height="155" rx="10" fill="#1b2821" stroke="#42594b"/>
+<text x="222" y="136" class="number">02</text>
+<text x="222" y="161" class="label">Extract evidence</text>
+<text x="222" y="189" class="body">Separate decisions,</text>
+<text x="222" y="208" class="body">actions, and open</text>
+<text x="222" y="227" class="body">questions.</text>
+<rect x="388" y="111" width="166" height="155" rx="10" fill="#1b2821" stroke="#42594b"/>
+<text x="404" y="136" class="number">03</text>
+<text x="404" y="161" class="label">Draft the</text>
+<text x="404" y="181" class="label">follow-up</text>
+<text x="404" y="209" class="body">Write for the</text>
+<text x="404" y="228" class="body">audience using</text>
+<text x="404" y="247" class="body">supported facts.</text>
+<rect x="570" y="111" width="166" height="155" rx="10" fill="#1b2821" stroke="#42594b"/>
+<text x="586" y="136" class="number">04</text>
+<text x="586" y="161" class="label">Check the result</text>
+<text x="586" y="189" class="body">Compare every</text>
+<text x="586" y="208" class="body">commitment with the</text>
+<text x="586" y="227" class="body">transcript.</text>
+<path d="M 193 188 H 201" fill="none" stroke="#81988a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M 375 188 H 383" fill="none" stroke="#81988a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M 557 188 H 565" fill="none" stroke="#81988a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="24" y="296" class="caption">An explanatory diagram; no live model is being run.</text></svg>
