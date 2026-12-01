@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Learning Guide"
+  short_description: "Research and write source-supported AI learning guides"
+  default_prompt: "Use $ai-learning-guide to develop the next topic for this AI learning website."
