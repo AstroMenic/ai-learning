@@ -80,6 +80,26 @@ git diff -- README.md
 
 New files appear in `git status` but do not appear in a normal `git diff` until staged. Review them directly in your editor or browser.
 
+
+## Project skill
+
+The [ai-learning-guide skill](.agents/skills/ai-learning-guide/SKILL.md) provides the research, writing, illustration, verification, and review workflow for new guides. [AGENTS.md](AGENTS.md) records stable project facts and commands. Both are versioned here; no global configuration is changed.
+
+Open this repository as your Codex workspace and invoke the skill, for example:
+
+> Use $ai-learning-guide to research context engineering for the next guide. Start with findings and a proposed direction before building the page.
+
+The skill follows the requested phase and existing authorization. It does not treat a writing request as permission to commit or publish. Its references describe the existing page style and relevant browser checks.
+
+The dependency-free, read-only site checker can run from the repository root:
+
+~~~sh
+python3 .agents/skills/ai-learning-guide/scripts/validate_site.py --root .
+python3 .agents/skills/ai-learning-guide/scripts/test_validate_site.py
+~~~
+
+The checker validates local references, HTML metadata, and SVG syntax. Source accuracy, external links, JavaScript behavior, and visual layout need separate checks. New skills may require starting a new Codex conversation in this workspace before they appear in the skill list.
+
 ## Maintain reference articles
 
 Keep factual claims connected to their sources, distinguish illustrative examples from measured results, and update the reviewed date when the sources are checked again. Use relative links so articles work both locally and under the GitHub Pages project path. New notes belong in the homepage Notes list; they do not count as completed software projects.
