@@ -8,7 +8,7 @@ A compact homepage introduces the journey and makes room for future completed pr
 
 GitHub Pages address: https://astromenic.github.io/ai-learning/
 
-Changes are published after they are committed and pushed to the configured Pages branch.
+Changes are published when a reviewed pull request is merged into `main`. GitHub Pages serves the repository root directly; there is no website build step.
 
 Repository: https://github.com/AstroMenic/ai-learning
 
@@ -17,6 +17,14 @@ Repository: https://github.com/AstroMenic/ai-learning
 The first guide is [AI, LLMs, and agents](notes/ai-llms-and-agents.html). It covers the fundamentals in plain language, with nine original SVG diagrams, a glossary, and linked research and technical references. It is a standalone article rather than a session handout.
 
 The companion guide is [Getting useful answers from AI](notes/getting-useful-answers.html). It gives equal attention to everyday work and coding, with source-based comparisons, five original responsive diagrams, reusable prompts, and guidance on verification, context, and permissions. All response examples are illustrative. Native expandable sections work without JavaScript; the optional script copies prompts and selects their text if clipboard access is unavailable.
+
+## Chatbot build
+
+[Building a chatbot · Phase 1](notes/building-a-chatbot.html) starts a general chatbot with a one-message Python CLI. The guide grows alongside the application; conversation history and additional capabilities can follow in later chapters.
+
+The runnable code, pinned SDK dependency, setup instructions, and offline checks live in [examples/chatbot](examples/chatbot/README.md). The website remains static and needs no installation. Running the Python example locally requires Python 3.10+, its SDK dependency, and an OpenAI API account/key with available credits for live requests. Local settings load from examples/chatbot/.env; the shareable .env.example documents the fields. GitHub Pages publishes the documentation; it does not run Python or host the chatbot backend.
+
+This first increment passed offline checks with simulated API responses. The guide includes workplace and coding exercises for readers to run and evaluate. The application is in progress and is not listed as a completed project.
 
 ## Files
 
@@ -46,15 +54,14 @@ open index.html
 
 The topic-list link points to `TOPICS.md` on GitHub. Local edits to that file appear there only after they are committed and pushed.
 
-## Enable GitHub Pages after review
+## Publish through a pull request
 
-1. Review the local changes, then commit and push the approved files to `main`.
-2. Open the repository on GitHub and go to **Settings → Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch**.
-4. Select branch **main** and folder **/(root)**, then click **Save**.
-5. Wait for deployment to finish and use the website link shown on that screen.
+1. Make changes on a feature branch and run the relevant checks below.
+2. Review the changes, commit them, and push the feature branch.
+3. Open a pull request against `main`. The repository owner reviews and merges it on GitHub.
+4. Wait for GitHub Pages to deploy, then check the changed pages on the website.
 
-On GitHub Free, this repository must be public to use GitHub Pages. A published Pages website is normally public, even when a paid plan allows a private source repository.
+Pages is configured to serve `main` at `/(root)`. Preserve `.nojekyll`, branch protection, and owner review controls. Keep local credentials out of tracked files; the repository and website are public.
 
 ## Keep the journey growing
 

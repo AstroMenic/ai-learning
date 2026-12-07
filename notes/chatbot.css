@@ -1,0 +1,9 @@
+.chat-code { margin: 24px 0; border: 1px solid var(--line); border-radius: 12px; background: #12191a; overflow: hidden; }
+.chat-code-label { padding: 12px 18px; border-bottom: 1px solid var(--line); color: var(--accent); font-family: ui-monospace, monospace; font-size: 11px; }
+.chat-code pre { margin: 0; padding: 20px; overflow-x: auto; max-width: 100%; font-size: 12px; line-height: 1.8; color: #d2dfd6; tab-size: 4; }
+.chat-code pre:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.note-content :not(pre) > code { font-family: ui-monospace, monospace; font-size: .85em; color: #d0e6d8; overflow-wrap: anywhere; }
+.chat-status { margin-top: 26px; padding: 18px 22px; border: 1px solid #66533b; border-radius: 10px; background: #241f19; font-size: 14px; }
+.chat-download { display: inline-block; margin-top: 15px; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 600px) { .note-hero h1 { font-size: clamp(38px, 11vw, 51px); } .chat-code pre { padding: 16px; font-size: 11px; } }
+@media print { .chat-code, .chat-status { background: white; border-color: #aaa; } .chat-code pre { color: #111; white-space: pre-wrap; overflow-wrap: anywhere; } .note-content :not(pre) > code { color: #111; } }
