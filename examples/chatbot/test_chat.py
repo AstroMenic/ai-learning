@@ -15,7 +15,7 @@ import chat
 
 class ChatTests(unittest.TestCase):
     def run_chat(self, prompt="Explain an API.", body=None, status=200,
-                 key="test-only", model="test-model", env_file=None):
+                 key="test-only", model="test-model", env_file=None, inputs=None, history=None):
         requests = []
 
         def respond(request):
@@ -28,22 +28,22 @@ class ChatTests(unittest.TestCase):
         if model is not None:
             environment["OPENAI_MODEL"] = model
         stdout, stderr = io.StringIO(), io.StringIO()
-        with (
-            tempfile.TemporaryDirectory() as folder,
-            OpenAI(api_key="test-only", max_retries=0,
-                   http_client=httpx2.Client(transport=httpx2.MockTransport(respond))) as client,
-        ):
+        def make_client(**settings):
+            return OpenAI(api_key="test-only", **settings,
+                          http_client=httpx2.Client(transport=httpx2.MockTransport(respond)))
+
+        with tempfile.TemporaryDirectory() as folder:
             if env_file is not None:
                 Path(folder, ".env").write_text(env_file)
             with (
                 patch.dict(os.environ, environment, clear=True),
                 patch("chat.__file__", str(Path(folder, "chat.py"))),
-                patch("builtins.input", return_value=prompt),
-                patch("chat.OpenAI", return_value=client),
+                patch("builtins.input", side_effect=inputs if inputs is not None else [prompt, "/exit"]),
+                patch("chat.OpenAI", side_effect=make_client),
                 contextlib.redirect_stdout(stdout),
                 contextlib.redirect_stderr(stderr),
             ):
-                code = chat.main()
+                code = chat.main() if history is None else chat.send_message(prompt, history)
         return code, stdout.getvalue(), stderr.getvalue(), requests
 
     @staticmethod
@@ -68,7 +68,8 @@ class ChatTests(unittest.TestCase):
         self.assertIn("8 output", out)
         self.assertEqual(err, "")
         self.assertEqual(len(requests), 1)
-        self.assertEqual(requests[0]["input"], "Explain an API.")
+        self.assertEqual(requests[0]["input"],
+                         [{"role": "user", "content": "Explain an API."}])
         self.assertEqual(requests[0]["model"], "test-model")
         self.assertFalse(requests[0]["store"])
 
@@ -89,9 +90,102 @@ class ChatTests(unittest.TestCase):
 
     def test_blank_input_makes_no_request(self):
         code, out, err, requests = self.run_chat(prompt="   ")
-        self.assertNotEqual(code, 0)
+        self.assertEqual(code, 0)
         self.assertEqual(requests, [])
         self.assertIn("message", err.lower())
+
+    def test_second_request_includes_the_first_exchange(self):
+        code, out, err, requests = self.run_chat(
+            body=self.response(), inputs=["Explain an API.", "Explain an SDK.", "/exit"])
+        self.assertEqual(code, 0, err)
+        self.assertEqual(len(requests), 2)
+        self.assertEqual(requests[0]["input"],
+                         [{"role": "user", "content": "Explain an API."}])
+        self.assertEqual(requests[1]["input"][0],
+                         {"role": "user", "content": "Explain an API."})
+        self.assertEqual(requests[1]["input"][1]["role"], "assistant")
+        self.assertEqual(requests[1]["input"][1]["content"][0]["text"],
+                         "An API lets programs communicate.")
+        self.assertEqual(requests[1]["input"][2],
+                         {"role": "user", "content": "Explain an SDK."})
+        self.assertEqual(out.count("Assistant:"), 2)
+
+    def test_history_preserves_reasoning_items_and_assistant_phase(self):
+        body = self.response()
+        body["output"][0]["phase"] = "final_answer"
+        body["output"].insert(0, {"id": "rs_test", "type": "reasoning",
+                                  "summary": [], "encrypted_content": "test-opaque"})
+        code, out, err, requests = self.run_chat(
+            body=body, inputs=["Explain an API.", "Give an example.", "/exit"])
+        self.assertEqual(code, 0, err)
+        self.assertEqual(len(requests), 2)
+        replay = requests[1]["input"]
+        self.assertIsInstance(replay, list)
+        self.assertEqual(len(replay), 4)
+        self.assertEqual(replay[1]["type"], "reasoning")
+        self.assertEqual(replay[1]["encrypted_content"], "test-opaque")
+        self.assertEqual(replay[2]["phase"], "final_answer")
+        self.assertEqual(replay[3], {"role": "user", "content": "Give an example."})
+
+    def test_new_run_starts_without_previous_history(self):
+        self.run_chat(body=self.response())
+        code, out, err, requests = self.run_chat(prompt="A new topic.", body=self.response())
+        self.assertEqual(code, 0, err)
+        self.assertEqual(requests[0]["input"],
+                         [{"role": "user", "content": "A new topic."}])
+
+    def test_new_command_clears_history_before_the_next_request(self):
+        code, out, err, requests = self.run_chat(
+            body=self.response(),
+            inputs=["Explain an API.", "  /new  ", "A new topic.", "/exit"])
+        self.assertEqual(code, 0, err)
+        self.assertEqual(len(requests), 2)
+        self.assertEqual(requests[1]["input"],
+                         [{"role": "user", "content": "A new topic."}])
+        self.assertEqual(out.count("Assistant:"), 2)
+
+    def test_new_command_makes_no_request_even_without_a_key(self):
+        code, out, err, requests = self.run_chat(inputs=["/new", "/exit"], key=None)
+        self.assertEqual(code, 0)
+        self.assertEqual(requests, [])
+        self.assertIn("new conversation", out.lower())
+        self.assertEqual(err, "")
+
+    def test_failed_exchange_does_not_change_history(self):
+        cases = [(401, {"error": {"message": "rejected", "code": "invalid_api_key"}}),
+                 (200, self.response("Partial", "incomplete")),
+                 (200, self.response(""))]
+        for status, body in cases:
+            with self.subTest(status=status, body=body):
+                previous = [{"role": "user", "content": "An earlier question."},
+                            {"role": "assistant", "content": "An earlier answer."}]
+                history = previous.copy()
+                code, out, err, requests = self.run_chat(
+                    status=status, body=body, history=history)
+                self.assertNotEqual(code, 0)
+                self.assertEqual(history, previous)
+
+    def test_exit_makes_no_request_even_without_a_key(self):
+        code, out, err, requests = self.run_chat(inputs=["  /exit  "], key=None)
+        self.assertEqual(code, 0)
+        self.assertEqual(requests, [])
+        self.assertEqual(err, "")
+
+    def test_blank_input_allows_a_later_message(self):
+        code, out, err, requests = self.run_chat(
+            body=self.response(), inputs=["   ", "Explain an API.", "/exit"])
+        self.assertEqual(code, 0)
+        self.assertEqual(len(requests), 1)
+        self.assertEqual(requests[0]["input"],
+                         [{"role": "user", "content": "Explain an API."}])
+        self.assertIn("Assistant:", out)
+
+    def test_end_of_input_and_interrupt_exit_cleanly(self):
+        for ending in (EOFError, KeyboardInterrupt):
+            with self.subTest(ending=ending.__name__):
+                code, out, err, requests = self.run_chat(inputs=[ending])
+                self.assertEqual(code, 0)
+                self.assertEqual(requests, [])
 
     def test_missing_key_makes_no_request(self):
         code, out, err, requests = self.run_chat(key="")

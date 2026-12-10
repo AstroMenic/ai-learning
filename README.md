@@ -2,7 +2,7 @@
 
 My AI learning journey: practical experiments, session notes, and resources shared with friends and colleagues.
 
-A compact homepage introduces the journey and makes room for future completed projects. The learning-circle plan and topic bank are starting ideas; no completed projects are listed yet. The full 14-session curriculum and 42 topic ideas remain available on a separate page.
+A compact homepage introduces the journey and makes room for future completed projects. The learning-circle plan and topic bank are starting ideas; no completed projects are listed yet. The full 14-session curriculum and 43 topic ideas remain available on a separate page.
 
 ## Website
 
@@ -20,11 +20,11 @@ The companion guide is [Getting useful answers from AI](notes/getting-useful-ans
 
 ## Chatbot build
 
-[Building a chatbot · Phase 1](notes/building-a-chatbot.html) starts a general chatbot with a one-message Python CLI. The guide grows alongside the application; conversation history and additional capabilities can follow in later chapters.
+[Building a chatbot](notes/building-a-chatbot.html) starts with one message and adds a [terminal loop in Step 2.1](notes/building-a-chatbot.html#terminal-loop). It then adds [conversation history in Step 2.2](notes/building-a-chatbot.html#conversation-history). Step 2.3 adds [a local reset with /new](notes/building-a-chatbot.html#new-conversation). The guide grows alongside the application.
 
 The runnable code, pinned SDK dependency, setup instructions, and offline checks live in [examples/chatbot](examples/chatbot/README.md). The website remains static and needs no installation. Running the Python example locally requires Python 3.10+, its SDK dependency, and an OpenAI API account/key with available credits for live requests. Local settings load from examples/chatbot/.env; the shareable .env.example documents the fields. GitHub Pages publishes the documentation; it does not run Python or host the chatbot backend.
 
-This first increment passed offline checks with simulated API responses. The guide includes workplace and coding exercises for readers to run and evaluate. The application is in progress and is not listed as a completed project.
+The conversation-history and reset increment passes twenty offline tests with simulated API responses. The guide includes workplace and coding exercises for readers to run and evaluate. The application is in progress and is not listed as a completed project.
 
 ## Files
 
