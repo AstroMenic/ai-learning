@@ -1,8 +1,8 @@
 # AI Learning Circle — Growing topic bank
 
-Updated: 2026-11-27
+Updated: 2026-12-10
 
-42 candidate topics across 6 themes. The 14-session curriculum is a starting path; choose further topics according to the group's questions and experience. Some topics deepen material in the initial sessions, and others introduce a new experiment or project.
+43 candidate topics across 6 themes. The 14-session curriculum is a starting path; choose further topics according to the group's questions and experience. Some topics deepen material in the initial sessions, and others introduce a new experiment or project.
 
 A topic can become a short discussion, a full session, or a project across several sessions. All items below start as **Idea**.
 
@@ -158,6 +158,12 @@ Study repository context, task decomposition, patches, checks, and review. Pract
 ## Keep systems reliable and affordable
 
 Turn outages, budgets, slow responses, and inconsistent answers into concrete engineering experiments.
+
+### Architecture for a hosted chatbot
+
+How should our terminal chatbot grow into a small hosted application? Separate the browser, API, conversation logic, and provider/storage responsibilities. Explore files, a shared ChatService, request and response schemas, per-user conversation storage, and backend configuration. Start with the runnable terminal chatbot.
+
+**Possible experiment:** Extract conversation behavior into a service used by both the CLI and a small HTTP API. Add persistent conversations and test that users can reset only their own history. Record regression results, request latency, token usage, and which state survives a restart.
 
 ### Provider failover and routing
 

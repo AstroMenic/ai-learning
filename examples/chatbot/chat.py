@@ -1,4 +1,4 @@
-"""Phase 1: one message in, one model response out."""
+"""Step 2.3: keep conversation history; /new starts fresh."""
 import os
 from pathlib import Path
 import sys
@@ -9,27 +9,44 @@ from openai import APIError, AuthenticationError, OpenAI, RateLimitError
 
 def main():
     load_dotenv(Path(__file__).with_name(".env"), override=False)
+    print("Type /new to start fresh or /exit to quit. This run remembers completed exchanges.")
+    # shortcut: keep full history; add a context budget before supporting long chats.
+    history = []
 
-    try:
-        message = input("You: ").strip()
-    except (EOFError, KeyboardInterrupt):
-        print("\nNo message sent.", file=sys.stderr)
-        return 1
+    while True:
+        try:
+            message = input("You: ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print("\nGoodbye.")
+            return 0
 
-    if not message:
-        print("Please enter a message.", file=sys.stderr)
-        return 1
+        if message == "/exit":
+            print("Goodbye.")
+            return 0
+        if message == "/new":
+            history.clear()
+            print("New conversation started.")
+            continue
+        if not message:
+            print("Please enter a message.", file=sys.stderr)
+            continue
+        if send_message(message, history):
+            return 1
+
+
+def send_message(message, history):
     if not os.environ.get("OPENAI_API_KEY", "").strip():
         print("Set OPENAI_API_KEY in .env or your terminal first.", file=sys.stderr)
         return 1
 
     model = os.environ.get("OPENAI_MODEL", "gpt-6.2-sol")
+    user_message = {"role": "user", "content": message}
     try:
         with OpenAI(timeout=60.0, max_retries=0) as client:
             response = client.responses.create(
                 model=model,
                 instructions="You are a helpful assistant. Use clear, plain language.",
-                input=message,
+                input=history + [user_message],
                 max_output_tokens=4096,
                 store=False,
             )
@@ -70,6 +87,7 @@ def main():
         print("The response contained no text answer.", file=sys.stderr)
         return 1
 
+    history.extend([user_message, *response.output])
     print(f"\nAssistant: {response.output_text}")
     if response.usage:
         print(f"\nUsage: {response.usage.input_tokens} input / "

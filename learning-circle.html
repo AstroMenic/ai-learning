@@ -403,7 +403,7 @@
               <li>Handling missing information, API failures, and malformed results.</li>
             </ul></div>
             <div class="experiment"><p class="eyebrow">Try it together</p><p>Build a Python summarizer and extract action items into structured data. Add one field and test an input where that information is missing.</p></div>
-            <p class="takeaway"><a href="notes/building-a-chatbot.html">Build a chatbot · Phase 1 <span aria-hidden="true">↗</span></a></p>
+            <p class="takeaway"><a href="notes/building-a-chatbot.html">Build a chatbot · Step 2.3 <span aria-hidden="true">↗</span></a></p>
             <p class="takeaway"><strong>Takeaway:</strong> A runnable CLI lab with sample input and setup instructions.</p>
           </article>
           <article class="session" id="session-04">
@@ -622,7 +622,7 @@
       <p class="eyebrow">04 / The growing topic bank</p>
       <h2 id="beyond-title">Keep following the questions.</h2>
       <p class="backlog-intro">The first 14 sessions give us a starting path. This growing collection gives us directions to explore next, including deeper foundations and projects suggested by the group. A topic can become a discussion, a session, or a series of experiments.</p>
-      <div class="backlog-meta"><span>42 ideas · 6 themes · Open to additions</span><a class="text-link" href="https://github.com/AstroMenic/ai-learning/blob/main/TOPICS.md">Read the editable topic list <span aria-hidden="true">↗</span></a></div>
+      <div class="backlog-meta"><span>43 ideas · 6 themes · Open to additions</span><a class="text-link" href="https://github.com/AstroMenic/ai-learning/blob/main/TOPICS.md">Read the editable topic list <span aria-hidden="true">↗</span></a></div>
 
       <details class="topic-group" id="ideas-models" open>
         <summary><span class="topic-group-index" aria-hidden="true">01</span><span class="topic-group-title">Look inside the model<small>7 topics to explore</small></span><span class="topic-toggle" aria-hidden="true"></span></summary>
@@ -757,10 +757,15 @@
       </details>
 
       <details class="topic-group" id="ideas-reliability">
-        <summary><span class="topic-group-index" aria-hidden="true">04</span><span class="topic-group-title">Keep systems reliable and affordable<small>7 topics to explore</small></span><span class="topic-toggle" aria-hidden="true"></span></summary>
+        <summary><span class="topic-group-index" aria-hidden="true">04</span><span class="topic-group-title">Keep systems reliable and affordable<small>8 topics to explore</small></span><span class="topic-toggle" aria-hidden="true"></span></summary>
         <div class="topic-group-content">
           <p class="topic-group-intro">Turn outages, budgets, slow responses, and inconsistent answers into concrete engineering experiments.</p>
           <div class="topic-grid">
+            <article class="topic-idea">
+              <h3>Architecture for a hosted chatbot</h3>
+              <p class="topic-description">How should our terminal chatbot grow into a small hosted application? Separate the browser, API, conversation logic, and provider/storage responsibilities. Explore files, a shared ChatService, request and response schemas, per-user conversation storage, and backend configuration. Start with the runnable terminal chatbot.</p>
+              <p class="topic-lab"><strong>Possible experiment</strong>Extract conversation behavior into a service used by both the CLI and a small HTTP API. Add persistent conversations and test that users can reset only their own history. Record regression results, request latency, token usage, and which state survives a restart.</p>
+            </article>
             <article class="topic-idea">
               <h3>Provider failover and routing</h3>
               <p class="topic-description">Build a provider-independent interface that switches to a compatible fallback when a provider is unavailable. Preserve workflow state, check supported capabilities, and avoid replaying completed tool actions.</p>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" role="img" aria-labelledby="title desc">
+  <title id="title">Repeat the exchange in the terminal</title>
+  <desc id="desc">Read a message, send one model request, print the answer, and return to input. The exit command stops locally. Each request contains only the current message.</desc>
+  <defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#a8e3bf"/></marker></defs>
+  <rect width="760" height="340" fill="#151b1c"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="25" y="35" fill="#a8e3bf" font-size="12">STEP 2.1 / A TERMINAL LOOP</text>
+    <g fill="#1c2922" stroke="#526759"><rect x="25" y="70" width="210" height="100" rx="12"/><rect x="275" y="70" width="210" height="100" rx="12"/><rect x="525" y="70" width="210" height="100" rx="12"/></g>
+    <g fill="#e8efe9" font-size="17"><text x="43" y="108">Read a message</text><text x="293" y="108">Send one request</text><text x="543" y="108">Print the reply</text></g>
+    <g fill="#acbcb2" font-size="13"><text x="43" y="140">You:</text><text x="293" y="140">Current message only</text><text x="543" y="140">Answer + usage</text></g>
+    <g stroke="#a8e3bf" stroke-width="2" fill="none" marker-end="url(#arrow)"><path d="M235 120 H272"/><path d="M485 120 H522"/><path d="M630 170 V215 H130 V173"/></g>
+    <text x="325" y="241" fill="#a8e3bf" font-size="13">Success → ask again</text>
+    <path d="M25 120 H12 V280 H110" fill="none" stroke="#e3ce9e" stroke-width="2"/>
+    <text x="120" y="285" fill="#e3ce9e" font-size="14">/exit → stop locally, no API request</text>
+    <text x="25" y="321" fill="#acbcb2" font-size="13">Blank input asks again. A failed request prints a diagnostic and ends this run.</text>
+  </g>
+</svg>
