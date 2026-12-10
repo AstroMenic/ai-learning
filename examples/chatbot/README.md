@@ -54,4 +54,4 @@ The twenty tests use the real SDK with simulated HTTP responses and dummy creden
 - [Phase 1: one request](https://github.com/AstroMenic/ai-learning/tree/a4426bcaab3fa01a120b5e83604cb2d598406be4/examples/chatbot).
 - [Step 2.1: try the terminal loop](../../notes/building-a-chatbot.html#terminal-loop). This is the earlier loop-only step.
 - [Step 2.2: try a follow-up](../../notes/building-a-chatbot.html#conversation-history). This is the history step.
-- [Step 2.3: clear history with /new](../../notes/building-a-chatbot.html#new-conversation). This is the current local version.
+- [Step 2.3: clear history with /new](../../notes/building-a-chatbot.html#new-conversation). [Runnable code and setup checkpoint](https://github.com/AstroMenic/ai-learning/tree/3f218b22de5d15cc235dd65508453dbd03da48b7/examples/chatbot).
