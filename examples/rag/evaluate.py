@@ -11,8 +11,10 @@ def main():
     questions = json.loads((folder / "questions.json").read_text())
     hits = total = 0
     for case in questions:
+        # A retrieval hit means a known supporting source ID reached the results.
         found = [passage["id"] for _, passage in search(case["query"], corpus)]
         expected = set(case["expected_ids"])
+        # Review unanswerable questions separately from the hit-rate calculation.
         if expected:
             total += 1
             hit = bool(expected.intersection(found))

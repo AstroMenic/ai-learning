@@ -1,8 +1,8 @@
-# Embeddings, search, and RAG · Step 1
+# Embeddings, search, and RAG · Step 2
 
 Search a small collection of our AI Learning guides and inspect the matching passages. This first milestone uses keyword matching. It makes no network requests, generates no answers, and requires no API key or installed packages.
 
-Read the [walkthrough](../../notes/embeddings-search-and-rag.html). Embeddings and grounded answer generation can build on the same collection in later increments.
+Read the [walkthrough](../../notes/embeddings-search-and-rag.html). Step 2 adds embedding search over the same collection. Grounded answer generation can follow after comparing retrieval.
 
 ## Run
 
@@ -47,10 +47,55 @@ python3 examples/rag/evaluate.py
 
 The recorded baseline finds supporting passages for 6 of 7 answerable questions. It misses `wipe thread` and flags `chatbot refund` for review. Keep these questions when comparing embeddings later.
 
-## Offline checks
+## Keyword checks
 
 ```sh
-PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s examples/rag -v
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s examples/rag -p test_search.py -v
 ```
 
 Eight tests cover ranking, ties, normalization, empty queries, invalid corpus data, source anchors, command-line behavior, and the known evaluation failures. They establish program behavior on these cases; they do not establish model quality or semantic search performance.
+
+## Step 2: embedding search
+
+The keyword checkpoint is preserved in commit `0f929db`. To try embeddings, use an OpenAI API account/key with credits and access to `text-embedding-3-small`. From the repository root:
+
+```sh
+python3 -m venv examples/rag/.venv
+source examples/rag/.venv/bin/activate
+python -m pip install -r examples/rag/requirements.txt
+cp -n examples/rag/.env.example examples/rag/.env
+```
+
+The copy preserves an existing file. Edit `examples/rag/.env` locally:
+
+```dotenv
+OPENAI_API_KEY=your-key-here
+OPENAI_EMBEDDING_MODEL=text-embedding-3-small
+```
+
+Terminal environment variables override the file. Keep real credentials out of public files and commits.
+
+```sh
+python examples/rag/semantic_search.py "wipe thread"
+python examples/rag/semantic_search.py "new conversation"
+```
+
+The program sends document titles/text to OpenAI when building the cache, and sends each question for embedding. It prints the model, input-token usage, cache status, cosine scores, passages, and source links. It generates no answer.
+
+The cache is `examples/rag/.cache/embeddings.json`, ignored by Git. Matching model and document strings reuse it; changes rebuild it. This simple cache assumes one local writer. Each question still makes an API request. The top three scores are candidates, including for questions with no answer in the corpus.
+
+## Compare the methods
+
+```sh
+python examples/rag/compare.py
+```
+
+This embeds all nine questions, plus one document batch if the cache needs rebuilding. It prints both rankings, counts known supporting passages among the top three, and reports embedding input-token usage. No live embedding result has been recorded; inspect your actual run before drawing conclusions about quality or cost.
+
+## All checks, with the environment active
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s examples/rag -v
+```
+
+Eighteen tests use the real SDK with simulated responses and temporary caches. They cover response indices, vector validation, cosine ranking, cache reuse/invalidation, safe replacement after successful embedding, failures, and comparison output. They make no paid requests. Run `deactivate` when finished.
