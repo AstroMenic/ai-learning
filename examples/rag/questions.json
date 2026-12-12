@@ -1,0 +1,52 @@
+[
+  {
+    "query": "new conversation",
+    "expected_ids": [
+      "chatbot-new"
+    ]
+  },
+  {
+    "query": "API key",
+    "expected_ids": [
+      "chatbot-key"
+    ]
+  },
+  {
+    "query": "missing owners deadlines",
+    "expected_ids": [
+      "useful-meeting"
+    ]
+  },
+  {
+    "query": "text length limit",
+    "expected_ids": [
+      "useful-code"
+    ]
+  },
+  {
+    "query": "training inference",
+    "expected_ids": [
+      "fundamentals-training"
+    ]
+  },
+  {
+    "query": "tokens",
+    "expected_ids": [
+      "fundamentals-tokens"
+    ]
+  },
+  {
+    "query": "wipe thread",
+    "expected_ids": [
+      "chatbot-new"
+    ]
+  },
+  {
+    "query": "penguin migration",
+    "expected_ids": []
+  },
+  {
+    "query": "chatbot refund",
+    "expected_ids": []
+  }
+]
