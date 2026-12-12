@@ -1,0 +1,56 @@
+[
+  {
+    "id": "chatbot-new",
+    "title": "Clear memory with /new.",
+    "source": "notes/building-a-chatbot.html#new-conversation",
+    "text": "Once the chatbot has history, you need a way to change topics without carrying the earlier conversation forward. Type /new at the input prompt. The program clears its history and keeps running; the next request contains only your new message and the application instructions."
+  },
+  {
+    "id": "chatbot-history",
+    "title": "Give a follow-up its earlier context.",
+    "source": "notes/building-a-chatbot.html#conversation-history",
+    "text": "Keeping the terminal open did not give the model earlier messages. We now keep completed exchanges in a Python list called history, then include that list with each new message. This is memory for the current process; nothing is saved to disk."
+  },
+  {
+    "id": "chatbot-key",
+    "title": "Give the program an environment.",
+    "source": "notes/building-a-chatbot.html#setup",
+    "text": "Do not put your key in .env.example, source code, screenshots, or a commit. Git ignores .env, while the example is intended to be shared. A .env file is plain text, not encrypted storage."
+  },
+  {
+    "id": "useful-meeting",
+    "title": "A meeting summary that preserves what was agreed.",
+    "source": "notes/getting-useful-answers.html#work-example",
+    "text": "This may produce a useful answer. But it does not say what to do with missing owners or deadlines, whether to retain open questions, or whether the assistant should show where an action came from. We can make those requirements explicit without adding an elaborate persona."
+  },
+  {
+    "id": "useful-code",
+    "title": "A small bug with a precise definition of done.",
+    "source": "notes/getting-useful-answers.html#code-example",
+    "text": "Consider a fictional JavaScript project with a helper that checks a text-length limit. The documented rule is inclusive: text exactly at the limit is allowed. The implementation accidentally rejects it."
+  },
+  {
+    "id": "useful-evidence",
+    "title": "Check the result against something outside the answer.",
+    "source": "notes/getting-useful-answers.html#verification",
+    "text": "Read the cited passage. Does it support the claim, or merely mention the topic? Compare names, dates, amounts, restrictions, and unresolved questions with the source."
+  },
+  {
+    "id": "fundamentals-tokens",
+    "title": "Models work with tokens, not whole pages of text.",
+    "source": "notes/ai-llms-and-agents.html#tokens",
+    "text": "Before text enters a model, a tokenizer splits it into units and assigns each unit an identifier. A token may be a word, part of a word, punctuation, or a representation of bytes. The exact split depends on the tokenizer; spaces and formatting can matter too. [4]"
+  },
+  {
+    "id": "fundamentals-training",
+    "title": "Training changes the model. Inference uses it.",
+    "source": "notes/ai-llms-and-agents.html#training-inference",
+    "text": "Training adjusts the model’s parameters. Inference runs the trained model on an input to produce an output. When you ask a typical deployed assistant a question, you are using inference. The model’s weights ordinarily stay fixed during that exchange."
+  },
+  {
+    "id": "fundamentals-context",
+    "title": "Context is the working material for this answer.",
+    "source": "notes/ai-llms-and-agents.html#context",
+    "text": "A context window limits how much the model can work with. In many generative APIs, the budget must allow for input and generated output; some models also count intermediate reasoning tokens. There may also be a separate maximum output length. Always check the model’s actual limits rather than assuming that a large input window allows an equally large answer."
+  }
+]

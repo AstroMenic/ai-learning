@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="440" viewBox="0 0 360 440" role="img" aria-labelledby="title desc">
+  <title id="title">Keyword search on a small screen</title>
+  <desc id="desc">Enter a question, extract keywords, then match nine saved paragraphs. Print up to three passages with their IDs, match counts, and source links.</desc>
+  <defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#a8e3bf"/></marker></defs>
+  <rect width="360" height="440" fill="#151b1c"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="20" y="27" fill="#a8e3bf" font-size="12">STEP 1 / KEYWORD SEARCH</text>
+    <g fill="#1c2922" stroke="#526759"><rect x="25" y="50" width="310" height="75" rx="12"/><rect x="25" y="160" width="310" height="75" rx="12"/><rect x="25" y="270" width="310" height="75" rx="12"/></g>
+    <g fill="#e8efe9" font-size="18"><text x="43" y="81">Enter a question</text><text x="43" y="191">Extract keywords</text><text x="43" y="301">Match saved passages</text></g>
+    <g fill="#acbcb2" font-size="13"><text x="43" y="107">Your terminal</text><text x="43" y="217">Distinct, normalized words</text><text x="43" y="327">Nine paragraphs from our guides</text></g>
+    <g stroke="#a8e3bf" stroke-width="2" marker-end="url(#arrow)"><path d="M180 125 V157"/><path d="M180 235 V267"/></g>
+    <text x="20" y="385" fill="#e3ce9e" font-size="13">Print up to three passages and source links.</text>
+    <text x="20" y="414" fill="#acbcb2" font-size="13">Read the passage before trusting the match.</text>
+  </g>
+</svg>

@@ -26,6 +26,12 @@ The runnable code, pinned SDK dependency, setup instructions, and offline checks
 
 The conversation-history and reset increment passes twenty offline tests with simulated API responses. The guide includes workplace and coding exercises for readers to run and evaluate. The application is in progress and is not listed as a completed project.
 
+## Embeddings, search, and RAG build
+
+[Embeddings, search, and RAG · Step 1](notes/embeddings-search-and-rag.html) starts with a keyword-search baseline over nine selected paragraphs from our existing guides. The [runnable example](examples/rag/README.md) uses only Python's standard library; it needs no API key, installation, or network connection.
+
+The example includes a fixed corpus, nine labeled questions, and an evaluation command. Its first recorded run retrieves supporting passages for 6 of 7 answerable questions and exposes a paraphrase miss and an unrelated match. Embeddings and grounded answer generation remain later increments. This is an in-progress learning example.
+
 ## Files
 
 - `index.html`: the short introduction and collection of projects and ideas.

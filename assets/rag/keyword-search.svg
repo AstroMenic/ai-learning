@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" role="img" aria-labelledby="title desc">
+  <title id="title">A small keyword-search baseline</title>
+  <desc id="desc">A question becomes a set of keywords. The program compares those words with nine saved passages and prints up to three results with source links.</desc>
+  <defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#a8e3bf"/></marker></defs>
+  <rect width="760" height="300" fill="#151b1c"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="25" y="32" fill="#a8e3bf" font-size="12">STEP 1 / SEARCH BEFORE GENERATION</text>
+    <g fill="#1c2922" stroke="#526759"><rect x="25" y="70" width="210" height="105" rx="12"/><rect x="275" y="70" width="210" height="105" rx="12"/><rect x="525" y="70" width="210" height="105" rx="12"/></g>
+    <g fill="#e8efe9" font-size="17"><text x="43" y="109">Enter a question</text><text x="293" y="109">Extract keywords</text><text x="543" y="109">Match passages</text></g>
+    <g fill="#acbcb2" font-size="13"><text x="43" y="142">Your terminal</text><text x="293" y="142">Distinct, normalized words</text><text x="543" y="142">Nine saved paragraphs</text></g>
+    <g stroke="#a8e3bf" stroke-width="2" marker-end="url(#arrow)"><path d="M235 122 H272"/><path d="M485 122 H522"/></g>
+    <text x="25" y="225" fill="#e3ce9e" font-size="15">Print up to three passages: ID + match count + text + source link.</text>
+    <text x="25" y="270" fill="#acbcb2" font-size="13">A shared word is a candidate match. Read the passage to check whether it answers the question.</text>
+  </g>
+</svg>
