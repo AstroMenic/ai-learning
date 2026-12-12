@@ -57,7 +57,7 @@ Eight tests cover ranking, ties, normalization, empty queries, invalid corpus da
 
 ## Step 2: embedding search
 
-The keyword checkpoint is preserved in commit `0f929db`. To try embeddings, use an OpenAI API account/key with credits and access to `text-embedding-3-small`. From the repository root:
+The [keyword checkpoint](https://github.com/AstroMenic/ai-learning/tree/0f929dbf404fe05a72c247c80eff1b0452cbc5b2/examples/rag) preserves Step 1. To try embeddings, use an OpenAI API account/key with credits and access to `text-embedding-3-small`. From the repository root:
 
 ```sh
 python3 -m venv examples/rag/.venv
@@ -99,3 +99,8 @@ PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s examples/rag -v
 ```
 
 Eighteen tests use the real SDK with simulated responses and temporary caches. They cover response indices, vector validation, cosine ranking, cache reuse/invalidation, safe replacement after successful embedding, failures, and comparison output. They make no paid requests. Run `deactivate` when finished.
+
+## Runnable checkpoints
+
+- [Step 1: keyword baseline](https://github.com/AstroMenic/ai-learning/tree/0f929dbf404fe05a72c247c80eff1b0452cbc5b2/examples/rag).
+- [Step 2: embedding search and comparison](https://github.com/AstroMenic/ai-learning/tree/395e472753a053dd99f9ffc982f0456755bbd05f/examples/rag).
